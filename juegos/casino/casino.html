@@ -57,10 +57,22 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
 .inp{width:100%;padding:.7rem .9rem;border-radius:12px;border:1px solid var(--border);background:rgba(6,15,43,.7);color:var(--text);font:700 1rem var(--font-body);outline:none}
 .inp:focus{border-color:var(--cyan)}
 .inp.code{text-transform:uppercase;letter-spacing:.25em;text-align:center}
-.avpick{display:flex;flex-wrap:wrap;gap:.4rem}
-.avopt{width:42px;height:42px;border-radius:12px;border:2px solid var(--border);background:rgba(6,15,43,.6);font-size:1.3rem;cursor:pointer;transition:transform .1s}
-.avopt:hover{transform:scale(1.08)}
-.avopt.on{border-color:var(--ring);background:rgba(255,201,51,.18)}
+.namerow{display:flex;gap:.6rem;align-items:center}.namerow .inp{flex:1;min-width:0}
+.avbtn{position:relative;flex:none;width:52px;height:52px;padding:0;border-radius:14px;border:2px solid var(--ring);background:#0a1a4a;cursor:pointer;transition:transform .1s}
+.avbtn:hover{transform:scale(1.06)}
+.avbtn .avedit{position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:var(--ring);color:#1a1300;font-size:.7rem;font-weight:900;display:grid;place-items:center;border:2px solid #0a1a4a}
+.avimg{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;-webkit-user-drag:none;user-select:none}
+.avb,.st-av,.wav{overflow:hidden}
+.rk .rav{display:inline-block;flex:none;width:30px;height:30px;border-radius:9px;overflow:hidden;vertical-align:middle}
+.avmodal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,23,.68);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.avmodal[hidden]{display:none}
+.avbox{width:100%;max-width:440px;max-height:82vh;overflow:auto;padding:1rem 1rem 1.1rem;border-radius:20px;background:#0b1a4a;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.avhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;font:800 1rem var(--font-display);font-style:italic}
+.avx{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.08);color:var(--text);font-size:1rem;cursor:pointer}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:.6rem}
+.avopt{aspect-ratio:1;padding:0;border-radius:14px;border:2px solid var(--border);background:#0a1a4a;overflow:hidden;cursor:pointer;transition:transform .1s}
+.avopt:hover{transform:scale(1.06)}
+.avopt.on{border-color:var(--ring);box-shadow:0 0 0 3px rgba(255,201,51,.35)}
 .big{display:block;width:100%;margin-top:.8rem;padding:.85rem;border:none;border-radius:14px;font:800 .92rem var(--font-body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;color:#06103a;background:#fff;transition:background .15s,transform .1s}
 .big:hover{background:var(--ring)}
 .big:active{transform:scale(.98)}
@@ -301,10 +313,8 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
       <h1 class="title">UNO<br>MULTIJUGADOR</h1>
       <p class="tagline">Juega con tus amigos en tiempo real, cada uno desde su dispositivo.</p>
       <div class="feats"><span class="feat">👥 2 a 6 jugadores</span><span class="feat">⚡ En tiempo real</span><span class="feat">➕ +2 y +4 acumulables</span></div>
-      <label class="lb" for="unoName">Tu nombre</label>
-      <input class="inp" id="unoName" type="text" maxlength="16" placeholder="Ej: Jugador1" autocomplete="nickname">
-      <span class="lb">Tu avatar</span>
-      <div class="avpick" id="unoAv"></div>
+      <label class="lb" for="unoName">Tu nombre y avatar</label>
+      <div class="namerow"><button type="button" class="avbtn" id="unoAv" aria-label="Elegir avatar" title="Elegir avatar"></button><input class="inp" id="unoName" type="text" maxlength="16" placeholder="Ej: Jugador1" autocomplete="nickname"></div>
       <button class="big gold" id="unoCreate" type="button">🎴 Crear sala</button>
       <label class="lb" for="unoInCode" style="margin-top:1.1rem">…o entra con el código de un amigo</label>
       <div class="row"><input class="inp code" id="unoInCode" type="text" maxlength="4" placeholder="ABCD"><button class="big" id="unoJoin" type="button">Entrar</button></div>
@@ -371,10 +381,8 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
       <h1 class="title">BLACKJACK<br>21</h1>
       <p class="tagline">Cartas ocultas, mucho bluff y nadie sabe quién se pasó… hasta el destape.</p>
       <div class="feats"><span class="feat">👥 2 a 6 jugadores</span><span class="feat">🙈 Cartas ocultas</span><span class="feat">🏆 Gana por rondas</span></div>
-      <label class="lb" for="bjName">Tu nombre</label>
-      <input class="inp" id="bjName" type="text" maxlength="16" placeholder="Ej: Jugador1" autocomplete="nickname">
-      <span class="lb">Tu avatar</span>
-      <div class="avpick" id="bjAv"></div>
+      <label class="lb" for="bjName">Tu nombre y avatar</label>
+      <div class="namerow"><button type="button" class="avbtn" id="bjAv" aria-label="Elegir avatar" title="Elegir avatar"></button><input class="inp" id="bjName" type="text" maxlength="16" placeholder="Ej: Jugador1" autocomplete="nickname"></div>
       <button class="big gold" id="bjCreate" type="button">🃏 Crear mesa</button>
       <label class="lb" for="bjInCode" style="margin-top:1.1rem">…o entra con el código de un amigo</label>
       <div class="row"><input class="inp code" id="bjInCode" type="text" maxlength="4" placeholder="ABCD"><button class="big" id="bjJoin" type="button">Entrar</button></div>
@@ -447,7 +455,15 @@ window.SX = (function () {
   const SUPABASE_URL = 'https://nfcnftqceacncxzonpat.supabase.co';        // ej: 'https://abcdxyz.supabase.co'
   const SUPABASE_ANON_KEY = 'sb_publishable_fXcG0G2ODGPAmdLJ71HRQw_2zr3sveU';   // ej: 'sb_publishable_xxxxx'
 
-  const AVATARS = ['🐧', '🦊', '🐺', '🐱', '🐼', '🐸', '🐙', '🦄', '🐲', '👾', '🤖', '😎'];
+  /* ═══ AVATARES ═══
+     Pon tus imágenes en la carpeta juegos/avatares/ con el nombre y la extensión que quieras
+     (jpg, png, webp, gif). La lista se genera sola al publicar (archivo lista.json).
+     La lista de abajo solo se usa si lista.json no existe todavía (por ejemplo, probando en tu PC). */
+  const AVATAR_DIR = '../avatares/';
+  let AVATARS = [
+    'avatar1.jpg', 'avatar2.jpg', 'avatar3.jpg', 'avatar4.jpg', 'avatar5.jpg',
+    'avatar6.jpg', 'avatar7.jpg', 'avatar8.jpg', 'avatar9.jpg'
+  ];
 
   /* ═══════ A partir de aquí no hace falta tocar nada ═══════ */
   const QS = new URLSearchParams(location.search);
@@ -456,7 +472,9 @@ window.SX = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const setHTML = (el, h) => { if (el.__h === h) return; el.__h = h; el.innerHTML = h; };
   const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };
-  const okAv = a => AVATARS.includes(a) ? a : '🎮';
+  const AV_OK = /^[^\\/<>"'`:*?|\x00-\x1f]{1,100}\.(jpe?g|png|webp|gif|avif|svg)$/i;
+  const okAv = a => (typeof a === 'string' && AV_OK.test(a) && !a.includes('..')) ? a : AVATARS[0];
+  const avHTML = a => `<img class="avimg" src="${AVATAR_DIR}${encodeURIComponent(okAv(a))}" alt="" draggable="false" onerror="this.replaceWith('🎮')">`;
   const cur = () => document.documentElement.dataset.tab === '21' ? '21' : 'uno';
 
   /* identidad compartida entre los dos juegos */
@@ -465,11 +483,64 @@ window.SX = (function () {
   let av = AVATARS[0], savedName = '';
   try { const a = localStorage.getItem('sx_av'); if (AVATARS.includes(a)) av = a; savedName = localStorage.getItem('sx_name') || ''; } catch (e) {}
   const pickers = [], names = [];
-  function paintPickers() { pickers.forEach(el => setHTML(el, AVATARS.map(a => `<button type="button" class="avopt${a === av ? ' on' : ''}" data-av="${a}" aria-label="Avatar ${a}">${a}</button>`).join(''))); }
+  function paintGrid() {
+    const g = $('avGrid'); if (!g) return;
+    setHTML(g, AVATARS.map(a => `<button type="button" class="avopt${a === av ? ' on' : ''}" data-av="${esc(a)}" aria-label="Avatar ${esc(a)}">${avHTML(a)}</button>`).join(''));
+  }
+  function paintPickers() {
+    const h = avHTML(av) + '<span class="avedit" aria-hidden="true">✎</span>';
+    pickers.forEach(el => setHTML(el, h));
+    paintGrid();
+  }
+  function avModal() {
+    let m = $('avModal'); if (m) return m;
+    m = document.createElement('div'); m.id = 'avModal'; m.className = 'avmodal'; m.hidden = true;
+    m.innerHTML = '<div class="avbox" role="dialog" aria-modal="true" aria-label="Elige tu avatar"><div class="avhead"><span>Elige tu avatar</span><button type="button" class="avx" aria-label="Cerrar">✕</button></div><div class="avgrid" id="avGrid"></div></div>';
+    document.body.appendChild(m);
+    const close = () => { m.hidden = true; };
+    m.addEventListener('click', e => {
+      if (e.target === m || e.target.closest('.avx')) return close();
+      const b = e.target.closest('[data-av]'); if (!b || !AVATARS.includes(b.dataset.av)) return;
+      av = b.dataset.av; try { localStorage.setItem('sx_av', av); } catch (e2) {}
+      paintPickers(); close();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    return m;
+  }
+    let avLoaded = false;
+  function loadAvatarList() {
+    fetch(AVATAR_DIR + 'lista.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(list => {
+      const ok = Array.isArray(list) ? list.filter(n => typeof n === 'string' && AV_OK.test(n) && !n.includes('..')) : [];
+      if (!ok.length) return;
+      AVATARS = ok;
+      let saved = null; try { saved = localStorage.getItem('sx_av'); } catch (e) {}
+      av = AVATARS.includes(saved) ? saved : (AVATARS.includes(av) ? av : AVATARS[0]);
+      paintPickers();
+    }).catch(probarAvatares);
+  }
+  /* Respaldo (cuando aún no existe lista.json, p. ej. en tu PC): busca avatar, avatar1 … avatar80 en jpg/png/jpeg/webp */
+  function probarAvatares() {
+    const nombres = ['avatar'];
+    for (let n = 1; n <= 80; n++) nombres.push('avatar' + n);
+    const exts = ['jpg', 'png', 'jpeg', 'webp'];
+    const cargar = f => new Promise(res => { const im = new Image(); im.onload = () => res(f); im.onerror = () => res(null); im.src = AVATAR_DIR + encodeURIComponent(f); });
+    const tareas = [];
+    nombres.forEach(n => exts.forEach(x => tareas.push(cargar(n + '.' + x))));
+    Promise.all(tareas).then(r => {
+      const ok = r.filter(Boolean);
+      if (!ok.length) return;
+      ok.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+      AVATARS = ok;
+      let saved = null; try { saved = localStorage.getItem('sx_av'); } catch (e) {}
+      av = AVATARS.includes(saved) ? saved : (AVATARS.includes(av) ? av : AVATARS[0]);
+      paintPickers();
+    });
+  }
   function avPicker(el) {
     pickers.push(el);
-    el.addEventListener('click', e => { const b = e.target.closest('[data-av]'); if (!b || !AVATARS.includes(b.dataset.av)) return; av = b.dataset.av; try { localStorage.setItem('sx_av', av); } catch (e2) {} paintPickers(); });
+    el.addEventListener('click', () => { const m = avModal(); paintGrid(); m.hidden = false; });
     paintPickers();
+    if (!avLoaded) { avLoaded = true; loadAvatarList(); }
   }
   function nameInput(el) { names.push(el); el.value = savedName; el.addEventListener('input', () => names.forEach(o => { if (o !== el) o.value = el.value; })); }
   function getName(el, errEl) {
@@ -613,7 +684,7 @@ window.SX = (function () {
     setTab(QS.get('g') === '21' ? '21' : 'uno', true);
   }
 
-  return { QS, LOCAL, $, esc, setHTML, setText, okAv, cur, get myId() { return myId; }, get av() { return av; }, avPicker, nameInput, getName, toast, confeti, Tk, audio, conectar, errConexion, genCode, copiar, rulesFor, startTabs };
+  return { QS, LOCAL, $, esc, setHTML, setText, okAv, avHTML, cur, get myId() { return myId; }, get av() { return av; }, avPicker, nameInput, getName, toast, confeti, Tk, audio, conectar, errConexion, genCode, copiar, rulesFor, startTabs };
 })();
 </script>
 
@@ -621,7 +692,7 @@ window.SX = (function () {
 <script>
 (function () {
   'use strict';
-  const { $, esc, setHTML, okAv, toast, QS, LOCAL } = SX;
+  const { $, esc, setHTML, okAv, avHTML, toast, QS, LOCAL } = SX;
   const myId = SX.myId;
   const COLN = { R: 'Rojo', Y: 'Amarillo', G: 'Verde', B: 'Azul' };
   const MAXP = 6, GRACIA_UNO = 3000;
@@ -910,7 +981,7 @@ window.SX = (function () {
     const slots = [];
     for (let i = 0; i < MAXP; i++) {
       const p = roster[i];
-      if (p) slots.push(`<div class="slot ${i === 0 ? 'host' : ''} ${p.id === myId ? 'me' : ''}">${i === 0 ? '<span class="badge">👑 Anfitrión</span>' : ''}${p.id === myId ? '<span class="you">TÚ</span>' : ''}<div class="avb">${esc(okAv(p.av))}</div><span class="pn">${esc(p.name)}</span></div>`);
+      if (p) slots.push(`<div class="slot ${i === 0 ? 'host' : ''} ${p.id === myId ? 'me' : ''}">${i === 0 ? '<span class="badge">👑 Anfitrión</span>' : ''}${p.id === myId ? '<span class="you">TÚ</span>' : ''}<div class="avb">${avHTML(p.av)}</div><span class="pn">${esc(p.name)}</span></div>`);
       else slots.push('<div class="slot empty"><span class="q">＋</span>Esperando…</div>');
     }
     setHTML($('unoPlist'), slots.join(''));
@@ -957,10 +1028,10 @@ window.SX = (function () {
       const m = Math.min(p.n, 9), mid = (m - 1) / 2, step = 12;
       const fan = Array.from({ length: m }, (_, j) => `<div class="card back" style="left:${j * step}px;transform:rotate(${((j - mid) * 7).toFixed(1)}deg) translateY(${(Math.abs(j - mid) ** 2 * 1.2).toFixed(1)}px)"></div>`).join('');
       return `<div class="seat ${side} ${S.turnId === p.id && S.status === 'playing' ? 'turn' : ''}" data-pid="${esc(p.id)}" style="left:${x}%;top:${y}%">` +
-        `<div class="who"><div class="avb">${esc(okAv(p.av))}</div><span class="cntb">${+p.n}</span>${S.unoPend === p.id ? '<span class="un">¡UNO!</span>' : ''}<span class="nm2">${esc(p.name)}</span></div>` +
+        `<div class="who"><div class="avb">${avHTML(p.av)}</div><span class="cntb">${+p.n}</span>${S.unoPend === p.id ? '<span class="un">¡UNO!</span>' : ''}<span class="nm2">${esc(p.name)}</span></div>` +
         `<div class="fan" style="width:${34 + (m - 1) * step}px">${fan}</div></div>`;
     }).join(''));
-    setHTML($('mySeat'), `<div class="seat ${myTurn ? 'turn' : ''}" style="position:static;transform:none"><div class="who"><div class="avb">${esc(okAv(me && me.av))}</div>${S.unoPend === myId ? '<span class="un">¡1 carta!</span>' : ''}<span class="nm2">${esc((me && me.name) || 'Tú')}</span></div></div>`);
+    setHTML($('mySeat'), `<div class="seat ${myTurn ? 'turn' : ''}" style="position:static;transform:none"><div class="who"><div class="avb">${avHTML(me && me.av)}</div>${S.unoPend === myId ? '<span class="un">¡1 carta!</span>' : ''}<span class="nm2">${esc((me && me.name) || 'Tú')}</span></div></div>`);
     const tw = $('topWrap');
     setHTML(tw, (S.pile || []).map(c => cardHTML(c).replace('class="card', `style="transform:rotate(${(hash(c.id) % 41) - 20}deg) translate(${(hash(c.id + 5) % 17) - 8}px,${(hash(c.id + 9) % 13) - 6}px)" class="card`)).join('') + cardHTML(S.top));
     if (holdTop > Date.now()) { const cs = tw.querySelectorAll('.card'), last = cs[cs.length - 1]; if (last) { last.style.opacity = 0; setTimeout(() => { last.style.opacity = ''; }, Math.max(0, holdTop - Date.now())); } }
@@ -992,12 +1063,12 @@ window.SX = (function () {
     const w = S.order.find(p => p.id === S.winner), yoGane = !!w && w.id === myId;
     $('unoEnd').firstElementChild.classList.toggle('lost', !yoGane);
     setHTML($('unoEndHead'), w
-      ? `<div class="wfx"><span class="crown">👑</span><div class="wav">${esc(okAv(w.av))}</div><div class="wn">${esc(w.name)}</div><div class="ws">${S.abandon ? 'Ganó porque los demás se fueron' : '¡Se quedó sin cartas!'}</div></div>`
+      ? `<div class="wfx"><span class="crown">👑</span><div class="wav">${avHTML(w.av)}</div><div class="wn">${esc(w.name)}</div><div class="ws">${S.abandon ? 'Ganó porque los demás se fueron' : '¡Se quedó sin cartas!'}</div></div>`
       : '<div class="wfx"><div class="wn">Fin de la partida</div></div>');
     const msg = yoGane ? '🎉 ¡Ganaste esta partida!' : '😵 ' + (w ? 'Ganó ' + esc(w.name) + '. ¡Pide revancha!' : 'Partida terminada');
     const perd = S.order.filter(p => !w || p.id !== w.id).sort((x, y) => x.n - y.n || x.name.localeCompare(y.name));
     setHTML($('unoEndRank'), `<div class="endmsg ${yoGane ? 'win' : ''}">${msg}</div>` +
-      perd.map((p, i) => `<div class="rk ${p.id === myId ? 'me' : ''}"><span class="pos">${i + 2}.º</span><span class="rav">${esc(okAv(p.av))}</span><span class="rn">${esc(p.name)}</span><span class="rc">${+p.n} carta${p.n === 1 ? '' : 's'}</span></div>`).join(''));
+      perd.map((p, i) => `<div class="rk ${p.id === myId ? 'me' : ''}"><span class="pos">${i + 2}.º</span><span class="rav">${avHTML(p.av)}</span><span class="rn">${esc(p.name)}</span><span class="rc">${+p.n} carta${p.n === 1 ? '' : 's'}</span></div>`).join(''));
     $('unoAgain').classList.toggle('hide', !isHost);
     $('unoEnd').classList.remove('hide');
     if (yoGane && finConfeti !== S.msgSeqFin) { finConfeti = S.msgSeqFin; SX.confeti(); }
@@ -1096,7 +1167,7 @@ window.SX = (function () {
 <script>
 (function () {
   'use strict';
-  const { $, esc, setHTML, setText, okAv, toast, QS, LOCAL } = SX;
+  const { $, esc, setHTML, setText, okAv, avHTML, toast, QS, LOCAL } = SX;
   const myId = SX.myId;
   const MAXP = 6, MAXCARDS = 7, TURN_MS = 30000, NEXT_MS = 9000, DEF_TARGET = 3, TARGETS = [3, 4, 5, 6, 7];
   let myName = '';
@@ -1268,7 +1339,7 @@ window.SX = (function () {
     const slots = [];
     for (let i = 0; i < MAXP; i++) {
       const p = roster[i];
-      if (p) slots.push(`<div class="slot ${i === 0 ? 'host' : ''} ${p.id === myId ? 'me' : ''}">${i === 0 ? '<span class="badge">👑 Anfitrión</span>' : ''}${p.id === myId ? '<span class="you">TÚ</span>' : ''}<div class="avb">${esc(okAv(p.av))}</div><span class="pn">${esc(p.name)}</span></div>`);
+      if (p) slots.push(`<div class="slot ${i === 0 ? 'host' : ''} ${p.id === myId ? 'me' : ''}">${i === 0 ? '<span class="badge">👑 Anfitrión</span>' : ''}${p.id === myId ? '<span class="you">TÚ</span>' : ''}<div class="avb">${avHTML(p.av)}</div><span class="pn">${esc(p.name)}</span></div>`);
       else slots.push('<div class="slot empty"><span class="q">＋</span>Esperando…</div>');
     }
     setHTML($('bjPlist'), slots.join(''));
@@ -1368,7 +1439,7 @@ window.SX = (function () {
   }
   function fillSeat(el, p, isMe, cards) {
     const P = el._p, rv = S.phase === 'reveal', show = rv && resReady;
-    setText(P.av, okAv(p.av));
+    setHTML(P.av, avHTML(p.av));
     setText(P.nm, p.name + (isMe ? ' (tú)' : ''));
     setHTML(P.pips, Array.from({ length: S.target }, (_, i) => `<i class="pip ${i < p.wins ? 'on' : ''}"></i>`).join(''));
     const items = cards ? cards.map(c => ({ k: 'c' + c.id, h: (x, i) => cardHTML(c, false, x, i) })) : Array.from({ length: p.n }, () => ({ k: 'b', h: (x, i) => cardHTML(null, true, x, i) }));
@@ -1470,12 +1541,12 @@ window.SX = (function () {
     const w = S.order.find(p => p.id === S.winner), yoGane = !!w && w.id === myId;
     $('bjEnd').firstElementChild.classList.toggle('lost', !yoGane);
     setHTML($('bjEndHead'), w
-      ? `<div class="wfx"><span class="crown">👑</span><div class="wav">${esc(okAv(w.av))}</div><div class="wn">${esc(w.name)}</div><div class="ws">${S.abandon ? 'Ganó porque los demás se fueron' : '¡Llegó a ' + S.target + ' rondas ganadas!'}</div></div>`
+      ? `<div class="wfx"><span class="crown">👑</span><div class="wav">${avHTML(w.av)}</div><div class="wn">${esc(w.name)}</div><div class="ws">${S.abandon ? 'Ganó porque los demás se fueron' : '¡Llegó a ' + S.target + ' rondas ganadas!'}</div></div>`
       : '<div class="wfx"><div class="wn">Fin de la partida</div></div>');
     const msg = yoGane ? '🎉 ¡Ganaste esta partida!' : '😵 ' + (w ? 'Ganó ' + esc(w.name) + '. ¡Pide revancha!' : 'Partida terminada');
     const perd = S.order.filter(p => !w || p.id !== w.id).sort((x, y) => y.wins - x.wins || x.name.localeCompare(y.name));
     setHTML($('bjEndRank'), `<div class="endmsg ${yoGane ? 'win' : ''}">${msg}</div>` +
-      perd.map((p, i) => `<div class="rk ${p.id === myId ? 'me' : ''}"><span class="pos">${i + 2}.º</span><span class="rav">${esc(okAv(p.av))}</span><span class="rn">${esc(p.name)}</span><span class="rc">${+p.wins} ronda${p.wins === 1 ? '' : 's'}</span></div>`).join(''));
+      perd.map((p, i) => `<div class="rk ${p.id === myId ? 'me' : ''}"><span class="pos">${i + 2}.º</span><span class="rav">${avHTML(p.av)}</span><span class="rn">${esc(p.name)}</span><span class="rc">${+p.wins} ronda${p.wins === 1 ? '' : 's'}</span></div>`).join(''));
     $('bjAgain').classList.toggle('hide', !isHost);
     $('bjEnd').classList.remove('hide');
     if (yoGane) SX.confeti();
