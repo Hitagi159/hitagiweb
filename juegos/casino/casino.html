@@ -119,16 +119,21 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
 @keyframes pul{to{transform:scale(1.07)}}
 
 /* ══ CARTAS UNO (diseño clásico) ══ */
-.card{width:var(--cw);height:calc(var(--cw)*1.5);border-radius:calc(var(--cw)*.12);background:var(--c);border:calc(var(--cw)*.05) solid #fff;position:relative;overflow:hidden;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.55);user-select:none;transition:transform .15s,box-shadow .15s,filter .15s}
-.card.R{--c:var(--R)}.card.Y{--c:var(--Y)}.card.G{--c:var(--G)}.card.B{--c:var(--B)}.card.W{--c:#15151d}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.25),transparent 45%,rgba(0,0,0,.15));pointer-events:none}
-.card .ov{position:absolute;left:50%;top:50%;width:82%;height:60%;transform:translate(-50%,-50%) rotate(-28deg);border-radius:50%;background:#fff}
-.card.W .ov{background:conic-gradient(var(--R) 0 25%,var(--Y) 0 50%,var(--G) 0 75%,var(--B) 0)}
-.card .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:calc(var(--cw)*.52);line-height:1;color:var(--c);-webkit-text-stroke:calc(var(--cw)*.014) rgba(0,0,0,.45);text-shadow:calc(var(--cw)*.025) calc(var(--cw)*.025) 0 rgba(0,0,0,.3)}
-.card .big svg{height:calc(var(--cw)*.42);width:auto;filter:drop-shadow(calc(var(--cw)*.02) calc(var(--cw)*.02) 0 rgba(0,0,0,.3))}
-.card.W .big{color:#fff;-webkit-text-stroke:calc(var(--cw)*.02) rgba(0,0,0,.7);font-size:calc(var(--cw)*.4)}
-.card .cn{position:absolute;z-index:2;font-family:var(--font-display);font-style:italic;font-weight:900;font-size:calc(var(--cw)*.2);line-height:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8)}
-.card .cn.tl{top:calc(var(--cw)*.06);left:calc(var(--cw)*.08)}.card .cn.br{bottom:calc(var(--cw)*.06);right:calc(var(--cw)*.08);transform:rotate(180deg)}
+.card{width:var(--cw);height:calc(var(--cw)*1.5);border-radius:calc(var(--cw)*.13);background:var(--c);border:calc(var(--cw)*.06) solid #fff;position:relative;overflow:hidden;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.55);user-select:none;transition:transform .15s,box-shadow .15s,filter .15s}
+.card.R{--c:#d7262e}.card.Y{--c:#f4c20d}.card.G{--c:#4ea63a}.card.B{--c:#1360b0}.card.W{--c:#141414}
+.card .ov{position:absolute;left:50%;top:50%;width:76%;height:82%;transform:translate(-50%,-50%) rotate(26deg);border-radius:50%;background:var(--c);border:calc(var(--cw)*.05) solid #fff}
+.card.W .ov{background:conic-gradient(#d7262e 0 25%,#1360b0 25% 50%,#4ea63a 50% 75%,#f4c20d 75% 100%)}
+.card.vF .ov{background:#fff}
+.card .cbig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Nunito Sans','Arial Black',Arial,sans-serif;font-style:normal;font-weight:900;font-size:calc(var(--cw)*.6);line-height:1;color:#fff;-webkit-text-stroke:calc(var(--cw)*.055) #000;paint-order:stroke fill;text-shadow:calc(var(--cw)*-.025) calc(var(--cw)*.04) 0 #000}
+.card .cbig svg{height:calc(var(--cw)*.56);width:auto;overflow:visible;filter:drop-shadow(calc(var(--cw)*-.025) calc(var(--cw)*.035) 0 #000)}
+.card .cn .ci svg{display:block;height:calc(var(--cw)*.22);width:auto;filter:none}
+.card.vD .cbig svg{height:calc(var(--cw)*.68)}
+.card.vR .cbig svg{height:calc(var(--cw)*.66)}
+.card.vF .cbig svg{height:calc(var(--cw)*.7);filter:drop-shadow(calc(var(--cw)*-.02) calc(var(--cw)*.03) 0 rgba(0,0,0,.35))}
+.card.u .cbig,.card.u .cn{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.card .cn{position:absolute;z-index:2;font-family:'Nunito Sans','Arial Black',Arial,sans-serif;font-style:normal;font-weight:900;font-size:calc(var(--cw)*.23);line-height:1;color:#fff;-webkit-text-stroke:calc(var(--cw)*.04) #000;paint-order:stroke fill;letter-spacing:-.02em}
+.card .cn.tl{top:calc(var(--cw)*.05);left:calc(var(--cw)*.08)}.card .cn.br{bottom:calc(var(--cw)*.05);right:calc(var(--cw)*.08);transform:rotate(180deg)}
+.card .cn .mini{display:block;width:calc(var(--cw)*.21);height:calc(var(--cw)*.21);border-radius:50%;background:conic-gradient(#d7262e 0 25%,#1360b0 25% 50%,#4ea63a 50% 75%,#f4c20d 75% 100%);border:calc(var(--cw)*.02) solid #fff;box-shadow:0 0 0 calc(var(--cw)*.012) #000}
 .card.back{background:repeating-linear-gradient(45deg,#1d3f9e 0 6px,#173480 6px 12px)}
 .card.back::after{content:"UNO";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);padding:calc(var(--cw)*.06) calc(var(--cw)*.12);border-radius:50%;background:var(--R);border:calc(var(--cw)*.035) solid var(--ring);font-family:var(--font-display);font-style:italic;font-weight:900;font-size:calc(var(--cw)*.24);color:var(--ring);text-shadow:0 2px 0 #7a0f2e;line-height:1}
 .card.new{animation:entra .28s .28s both}
@@ -175,7 +180,7 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
 #hand .card:first-child{margin-left:0}
 #hand .card.ok{box-shadow:0 0 0 3px var(--ring),0 8px 18px rgba(0,0,0,.6)}
 #hand .card.ok:hover{transform:rotate(0) translateY(-26px) scale(1.08);z-index:30}
-#hand .card.no{filter:brightness(.55) saturate(.7);cursor:default}
+#hand .card.no{filter:brightness(.72) saturate(.8);cursor:default}
 .uact{position:absolute;right:10px;bottom:calc(var(--cw)*1.5 + 24px);display:flex;flex-direction:column;gap:.5rem;z-index:6}
 .uact button{padding:.6rem 1rem;border-radius:12px;border:none;font:900 .8rem var(--font-body);cursor:pointer;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .uact button:disabled{opacity:.3;cursor:not-allowed}
@@ -715,9 +720,9 @@ window.SX = (function () {
   const LAB = { S: '⊘', R: '⇄', D: '+2', W: '★', F: '+4' };
   const lab = v => LAB[v] || v;
   const ICON = {
-    S: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3.4"/><line x1="6.3" y1="17.7" x2="17.7" y2="6.3" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>',
-    R: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="2,5.5 13,5.5 13,2.5 21,8 13,13.5 13,10.5 2,10.5"/><polygon points="22,13.5 11,13.5 11,10.5 3,16 11,21.5 11,18.5 22,18.5"/></svg>',
-    D: '+2', W: '', F: '+4'
+    S: '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="12" cy="12" r="8" stroke="#000" stroke-width="6.4"/><line x1="6.3" y1="17.7" x2="17.7" y2="6.3" stroke="#000" stroke-width="6.4"/><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="3.4"/><line x1="6.3" y1="17.7" x2="17.7" y2="6.3" stroke="#fff" stroke-width="3.4"/></svg>',
+    R: '<svg viewBox="0 0 24 24" stroke="#000" stroke-width="2" stroke-linejoin="round" fill="#fff" style="paint-order:stroke"><g transform="rotate(-45 12 12)"><polygon points="2,4.9 12.5,4.9 12.5,2.2 20,6.6 12.5,11 12.5,8.3 2,8.3"/><polygon points="22,15.7 11.5,15.7 11.5,13 4,17.4 11.5,21.8 11.5,19.1 22,19.1"/></g></svg>',
+    D: '<svg viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="1.8" stroke-linejoin="round"><rect x="10" y="2" width="10" height="14" rx="1.8"/><rect x="4.2" y="8" width="10" height="14" rx="1.8"/></svg>', W: '', F: '<svg viewBox="0 0 24 24" stroke="#000" stroke-width="1.3" stroke-linejoin="round"><rect x="13" y="2.5" width="8" height="10.5" rx="1.4" fill="#f4c20d"/><rect x="8" y="5" width="8" height="10.5" rx="1.4" fill="#1360b0"/><rect x="11.5" y="9" width="8" height="10.5" rx="1.4" fill="#d7262e"/><rect x="4" y="12" width="8" height="10.5" rx="1.4" fill="#4ea63a"/></svg>'
   };
   function buildDeck() {
     const d = []; let id = 0;
@@ -735,8 +740,8 @@ window.SX = (function () {
   }
   function cardHTML(card, extra) {
     const v = String(card.v), c = ['R', 'Y', 'G', 'B', 'W'].includes(card.c) ? card.c : 'W';
-    const l = esc(lab(v)), big = Object.prototype.hasOwnProperty.call(ICON, v) ? ICON[v] : esc(v);
-    return `<div class="card ${c} ${extra || ''}" data-id="${+card.id}"><span class="cn tl">${l}</span><div class="ov"></div><div class="big">${big}</div><span class="cn br">${l}</span></div>`;
+    const l = v === 'W' ? '<i class="mini"></i>' : (v === 'F' ? '+4' : ((v === 'S' || v === 'R') ? '<span class="ci">' + ICON[v] + '</span>' : esc(lab(v)))), big = Object.prototype.hasOwnProperty.call(ICON, v) ? ICON[v] : esc(v);
+    return `<div class="card ${c} v${esc(v)}${v === '6' || v === '9' ? ' u' : ''} ${extra || ''}" data-id="${+card.id}"><span class="cn tl">${l}</span><div class="ov"></div><div class="cbig">${big}</div><span class="cn br">${l}</span></div>`;
   }
 
   /* reglas */
