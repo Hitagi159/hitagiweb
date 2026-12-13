@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#060f2b" />
-  <title>SoyXSonic · Juegos</title>
+  <title>Juegos</title>
   <!-- Favicon: cambia el emoji o pon tu imagen, ej: <link rel="icon" href="IMAGENES/logo.png"> -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +32,6 @@
       --text: #f3f7ff;
       --muted: #a9b9e0;
       --border: rgba(77, 225, 255, 0.22);
-      --kick: #53fc18;
       --font-display: 'Exo 2', 'Trebuchet MS', sans-serif;
       --font-body: 'Nunito Sans', system-ui, sans-serif;
     }
@@ -110,14 +109,6 @@
       font-size: 1.35rem;
       letter-spacing: 0.01em;
     }
-    .brand .ring {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 5px solid var(--ring);
-      box-shadow: 0 0 14px rgba(255, 201, 51, 0.55), inset 0 0 6px rgba(255, 201, 51, 0.5);
-      flex-shrink: 0;
-    }
 
     .header-links { display: flex; align-items: center; gap: 0.6rem; }
 
@@ -136,13 +127,6 @@
       transition: background 0.15s ease;
     }
     .btn-link:hover { background: rgba(47, 107, 255, 0.4); }
-
-    .btn-link.live { border-color: rgba(83, 252, 24, 0.55); }
-    .btn-link.live .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--kick);
-      box-shadow: 0 0 8px var(--kick);
-    }
 
     /* ══ HERO ══ */
     .hero {
@@ -186,75 +170,64 @@
     .card {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      border-radius: 16px;
-      background: var(--panel);
-      border: 1px solid var(--border);
+      justify-content: space-between;
+      background: rgba(15, 12, 20, 0.38);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.15s ease, background 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 1.3rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .card:hover { background: var(--panel-hover); border-color: rgba(255, 201, 51, 0.55); }
+    .card:hover { background: rgba(15, 12, 20, 0.5); border-color: rgba(255, 255, 255, 0.28); }
 
-    .card-cover {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      display: grid;
-      place-items: center;
-      font-size: 2.6rem;
-      background: linear-gradient(135deg, rgba(47, 107, 255, 0.55), rgba(77, 225, 255, 0.25));
+    .card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem; }
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 1rem;
+      flex-shrink: 0;
     }
-    .card-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-
-    .badge {
-      position: absolute;
-      top: 0.6rem;
-      left: 0.6rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: var(--ring);
-      color: #1a1300;
-    }
-
-    .card-body { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 1.2rem 1.2rem; }
     .card h3 {
       font-family: var(--font-display);
       font-style: italic;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1rem;
       line-height: 1.2;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
-    .card p { margin: 0.45rem 0 0.9rem; font-size: 0.84rem; color: var(--muted); }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
-    .tag {
-      padding: 0.1rem 0.55rem;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--cyan);
-      background: rgba(77, 225, 255, 0.1);
-      border: 1px solid rgba(77, 225, 255, 0.25);
+    .card p {
+      margin: 0 0 1rem;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: #f8fafc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
     .play {
-      margin-top: auto;
       display: block;
-      padding: 0.6rem 0.9rem;
+      width: 100%;
+      padding: 0.5rem 0.8rem;
       border-radius: 10px;
       text-align: center;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 0.85rem;
-      background: #fff;
-      color: #06103a;
+      font-weight: 700;
+      font-size: 0.7rem;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f0f11;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
       transition: background 0.15s ease;
     }
     .play:hover { background: var(--ring); }
-    .play.disabled { background: rgba(255, 255, 255, 0.12); color: var(--muted); pointer-events: none; }
+    .play.disabled { background: rgba(255, 255, 255, 0.12); color: var(--muted); box-shadow: none; pointer-events: none; }
 
     /* ══ FOOTER + SUBIR ══ */
     footer {
@@ -299,26 +272,24 @@
   <div class="backdrop" aria-hidden="true"></div>
 
   <header>
-    <a class="brand" href="#" aria-label="SoyXSonic, inicio">
-      <span class="ring" aria-hidden="true"></span>SoyXSonic
+    <a class="brand" href="#" aria-label="Juegos, inicio">Juegos
     </a>
     <nav class="header-links">
       <!-- Cambia estos enlaces por los tuyos -->
       <a class="btn-link discord" href="https://discord.gg/vHx24Y37sZ" target="_blank" rel="noopener">Discord</a>
-      <a class="btn-link live" href="https://kick.com/soyxsonic" target="_blank" rel="noopener"><span class="dot"></span>Directo en Kick</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <h1>SoyXSonic</h1>
+      <h1>Juegos</h1>
       <p>Juegos de la comunidad para jugar solo o con el chat. Elige uno y entra.</p>
     </section>
 
     <section class="games" id="games" aria-label="Lista de juegos"></section>
   </main>
 
-  <footer>© <span id="year"></span> SoyXSonic · Hecho para la comunidad</footer>
+  <footer>© <span id="year"></span> · Hecho para la comunidad</footer>
 
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Volver arriba">↑</button>
 
@@ -345,7 +316,7 @@
       {
         titulo: 'Casino',
         desc: 'UNO y Blackjack 21 multijugador en tiempo real. Crea una sala y pásale el código a tus amigos.',
-        url: 'juegos/casino.html',
+        url: 'juegos/casino/casino.html',
         emoji: '🃏',
         cat: 'Cartas',
         tags: ['Multijugador', '2-6 jugadores', 'UNO', '21'],
@@ -361,27 +332,19 @@
     }[c]));
 
     function tarjeta(j) {
-      const portada = j.img
-        ? `<img src="${esc(j.img)}" alt="" loading="lazy" onerror="this.remove()">`
-        : '';
-      const badge = j.pronto ? 'Próximamente' : j.badge;
-      const tags = (j.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('');
       const boton = j.pronto
-        ? `<span class="play disabled">Próximamente</span>`
-        : `<a class="play" href="${esc(j.url)}">Jugar ahora</a>`;
+        ? `<span class="play disabled">PRÓXIMAMENTE</span>`
+        : `<a class="play" href="${esc(j.url)}">JUGAR AHORA ➔</a>`;
       return `
         <article class="card">
-          <div class="card-cover">
-            <span aria-hidden="true">${esc(j.emoji || '🎮')}</span>
-            ${portada}
-            ${badge ? `<span class="badge">${esc(badge)}</span>` : ''}
-          </div>
-          <div class="card-body">
-            <h3>${esc(j.titulo)}</h3>
+          <div>
+            <div class="card-head">
+              <div class="card-icon" aria-hidden="true">${esc(j.emoji || '🎮')}</div>
+              <h3>${esc(j.titulo)}</h3>
+            </div>
             <p>${esc(j.desc)}</p>
-            ${tags ? `<div class="tags">${tags}</div>` : ''}
-            ${boton}
           </div>
+          <div>${boton}</div>
         </article>`;
     }
 
