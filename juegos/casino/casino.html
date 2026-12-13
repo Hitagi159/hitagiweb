@@ -136,7 +136,9 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
 .card .cn .mini{display:block;width:calc(var(--cw)*.21);height:calc(var(--cw)*.21);border-radius:50%;background:conic-gradient(#d7262e 0 25%,#1360b0 25% 50%,#4ea63a 50% 75%,#f4c20d 75% 100%);border:calc(var(--cw)*.02) solid #fff;box-shadow:0 0 0 calc(var(--cw)*.012) #000}
 .card.back{background:repeating-linear-gradient(45deg,#1d3f9e 0 6px,#173480 6px 12px)}
 .card.back::after{content:"UNO";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);padding:calc(var(--cw)*.06) calc(var(--cw)*.12);border-radius:50%;background:var(--R);border:calc(var(--cw)*.035) solid var(--ring);font-family:var(--font-display);font-style:italic;font-weight:900;font-size:calc(var(--cw)*.24);color:var(--ring);text-shadow:0 2px 0 #7a0f2e;line-height:1}
-.card.new{animation:entra .28s .28s both}
+.card.new{animation:entra .28s var(--nd,.28s) both}
+#stage.dealing #hand,#stage.dealing #draw{pointer-events:none}
+#stage.dealing #draw.can{animation:none;box-shadow:none}
 @keyframes entra{from{opacity:0}to{opacity:1}}
 
 /* ══ MESA UNO ══ */
@@ -289,7 +291,6 @@ main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem}
 .rk .rc{font-weight:800;font-size:.8rem;color:var(--muted)}
 #toast{position:fixed;left:50%;top:78px;transform:translateX(-50%) translateY(-20px);opacity:0;background:rgba(6,15,43,.95);border:1px solid var(--border);padding:.6rem 1.1rem;border-radius:14px;font-weight:800;z-index:90;transition:.25s;max-width:90vw;text-align:center;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -787,6 +788,15 @@ window.SX = (function () {
 
   /* estado */
   const seenHand = new Set();
+  /* reparto: las cartas salen del mazo hacia cada jugador, de a una, por turnos */
+  const DEAL_STEP = 95, DEAL_FLY = 340, DEAL_N = 7;
+  let deal = null, dealTimer = null, iniciando = false;
+  const dealOn = () => !!deal && Date.now() < deal.t0 + DEAL_N * deal.N * DEAL_STEP + DEAL_FLY + 60;
+  function dealShown(ix, total) {            // cuántas cartas ya llegaron a ese jugador
+    if (!deal) return total;
+    const e = Date.now() - deal.t0 - DEAL_FLY - ix * DEAL_STEP;
+    return e < 0 ? 0 : Math.min(total, Math.floor(e / (deal.N * DEAL_STEP)) + 1);
+  }
   let holdTop = 0, reglasCasa = { combo: true, jumpin: true };
   let peers = {}, roster = [], S = null, hand = [], lastSeq = 0, tHello = null, tHost = null, lastRoster = 0, G = null, pendingWild = null, msgSeq = 0;
 
@@ -919,7 +929,7 @@ window.SX = (function () {
   function volar(html, from, to, dur, delay, rot) {
     if (!document.body.animate) return;
     const d = document.createElement('div');
-    d.style.cssText = `position:fixed;left:${from.x}px;top:${from.y}px;width:${from.w}px;height:${from.h}px;z-index:70;pointer-events:none;--cw:${from.w}px`;
+    d.style.cssText = `position:fixed;left:${from.x}px;top:${from.y}px;width:${from.w}px;height:${from.h}px;z-index:9000;pointer-events:none;--cw:${from.w}px;will-change:transform`;
     d.innerHTML = html; document.body.appendChild(d);
     const dx = to.x + to.w / 2 - (from.x + from.w / 2), dy = to.y + to.h / 2 - (from.y + from.h / 2), sc = Math.max(.3, to.w / from.w), r = rot || 0;
     d.animate([
@@ -951,12 +961,38 @@ window.SX = (function () {
     }
   }
   function sonidos(prev, s) {
-    if (!prev || prev.status !== 'playing') { if (s.status === 'playing') { SND.shuffle(); seenHand.clear(); } return; }
+    if (!prev || prev.status !== 'playing') { if (s.status === 'playing') { SND.shuffle(); seenHand.clear(); hand = []; iniciando = true; } return; }
     if (s.status === 'ended' && prev.status !== 'ended') { (s.winner === myId ? SND.win : SND.lose)(); return; }
     const tx = s.msg && s.msg.seq > lastSeq ? s.msg.text || '' : '';
     if (s.top && prev.top && s.top.id !== prev.top.id) SND.play();
     else if (s.deckN < prev.deckN) SND.draw();
     if (/dijo UNO/.test(tx)) SND.uno(); else if (/atrap/.test(tx)) SND.bad();
+  }
+  function repartir() {
+    if (!S || !S.order || SX.cur() !== 'uno' || !document.body.animate) return;
+    const N = S.order.length, ixMe = S.order.findIndex(p => p.id === myId);
+    const cwpx = $('draw').getBoundingClientRect().width || 84, chpx = cwpx * 1.5;
+    const mazo = rectOf($('draw'));
+    if (!mazo.w) return;
+    deal = { t0: Date.now(), N, ixMe };
+    S.order.forEach((p, ix) => {
+      let to;
+      if (ix === ixMe) { const r = rectOf($('hand')); to = { x: r.x + r.w / 2 - cwpx / 2, y: r.y + r.h - chpx, w: cwpx, h: chpx }; }
+      else { const el = document.querySelector(`#seats .seat[data-pid="${CSS.escape(p.id)}"] .avb`); if (!el) return; to = centrar(rectOf(el), cwpx * .8, chpx * .8); }
+      for (let r = 0; r < DEAL_N; r++) {
+        const d = (r * N + ix) * DEAL_STEP;
+        volar('<div class="card back"></div>', mazo, to, DEAL_FLY, d, (Math.random() - .5) * 30);
+        setTimeout(() => SND.draw(), d + 30);
+      }
+    });
+    // al final, la carta inicial sale del mazo al centro
+    const dTop = DEAL_N * N * DEAL_STEP + 60;
+    holdTop = Date.now() + dTop + 380;
+    setTimeout(() => { if (S && S.top && SX.cur() === 'uno') { const tw = $('topWrap'); if (tw) volar(cardHTML(S.top), rectOf($('draw')), rectOf(tw), 380, 0, (Math.random() - .5) * 20); } }, dTop);
+    setTimeout(() => SND.play(), dTop + 300);
+    clearInterval(dealTimer);
+    dealTimer = setInterval(() => { if (dealOn()) render(); else { clearInterval(dealTimer); dealTimer = null; deal = null; render(); } }, 70);
+    render();
   }
   function applyState(s) {
     try { animar(S, s); } catch (e) {}
@@ -964,7 +1000,9 @@ window.SX = (function () {
     S = s;
     if (s.msg && s.msg.seq > lastSeq) { lastSeq = s.msg.seq; if (s.msg.text && s.status !== 'ended') toast(s.msg.text); }
     if (s.status === 'playing' || s.status === 'ended') mostrar('game');
+    if (s.status !== 'playing') { deal = null; clearInterval(dealTimer); dealTimer = null; iniciando = false; }
     render();
+    if (iniciando && s.status === 'playing') { iniciando = false; try { repartir(); } catch (e) { deal = null; } }
   }
   function accion(a) { const p = Object.assign({ t: 'act', from: myId }, a); if (isHost) actuar(myId, p); else send(p); }
 
@@ -998,16 +1036,16 @@ window.SX = (function () {
     $('unoStart').textContent = roster.length < 2 ? 'Esperando jugadores… (mínimo 2)' : '▶ Empezar partida (' + roster.length + ' jugadores)';
     $('unoLobbyErr').textContent = isHost ? 'Comparte el código o el enlace con tus amigos.' : '⏳ Esperando a que el anfitrión empiece la partida…';
   }
-  function pintarMano(n, ml, ang, mid) {
+  function pintarMano(lista, n, ml, ang, mid) {
     const box = $('hand'), previas = new Map();
     Array.prototype.forEach.call(box.children, el => previas.set(el.dataset.id, el));
-    const orden = hand.map((c, i) => {
+    const orden = lista.map((c, i) => {
       const key = String(c.id); let el = previas.get(key);
       if (el) previas.delete(key);
       else {
         const nueva = !seenHand.has(c.id), tmp = document.createElement('div');
         tmp.innerHTML = cardHTML(c, nueva ? 'new' : ''); el = tmp.firstElementChild;
-        if (nueva) setTimeout(() => el.classList.remove('new'), 900);
+        if (nueva) { if (deal) el.style.setProperty('--nd', '0s'); setTimeout(() => el.classList.remove('new'), 900); }
       }
       seenHand.add(c.id);
       const ok = jugable(c);
@@ -1030,10 +1068,10 @@ window.SX = (function () {
     const rivals = []; for (let i = 1; i <= k; i++) rivals.push(ops[(ixMe + i) % ops.length]);
     setHTML($('seats'), rivals.map((p, i) => {
       const [x, y, side] = (POS[k] || POS[5])[i] || [50, 15, 'top'];
-      const m = Math.min(p.n, 9), mid = (m - 1) / 2, step = 12;
+      const vn = dealShown(ops.indexOf(p), p.n), m = Math.min(vn, 9), mid = (m - 1) / 2, step = 12;
       const fan = Array.from({ length: m }, (_, j) => `<div class="card back" style="left:${j * step}px;transform:rotate(${((j - mid) * 7).toFixed(1)}deg) translateY(${(Math.abs(j - mid) ** 2 * 1.2).toFixed(1)}px)"></div>`).join('');
       return `<div class="seat ${side} ${S.turnId === p.id && S.status === 'playing' ? 'turn' : ''}" data-pid="${esc(p.id)}" style="left:${x}%;top:${y}%">` +
-        `<div class="who"><div class="avb">${avHTML(p.av)}</div><span class="cntb">${+p.n}</span>${S.unoPend === p.id ? '<span class="un">¡UNO!</span>' : ''}<span class="nm2">${esc(p.name)}</span></div>` +
+        `<div class="who"><div class="avb">${avHTML(p.av)}</div><span class="cntb">${vn}</span>${S.unoPend === p.id ? '<span class="un">¡UNO!</span>' : ''}<span class="nm2">${esc(p.name)}</span></div>` +
         `<div class="fan" style="width:${34 + (m - 1) * step}px">${fan}</div></div>`;
     }).join(''));
     setHTML($('mySeat'), `<div class="seat ${myTurn ? 'turn' : ''}" style="position:static;transform:none"><div class="who"><div class="avb">${avHTML(me && me.av)}</div>${S.unoPend === myId ? '<span class="un">¡1 carta!</span>' : ''}<span class="nm2">${esc((me && me.name) || 'Tú')}</span></div></div>`);
@@ -1050,11 +1088,13 @@ window.SX = (function () {
     tm.className = myTurn ? 'mine' : '';
     $('stage').classList.toggle('myturn', myTurn);
     tm.textContent = S.status === 'ended' ? 'Partida terminada' : (myTurn ? (S.combo ? '¡Combo! Tira otro ' + S.combo + ' o termina' : S.drewId ? '¡Juega la carta que robaste o pasa!' : (S.pend && S.pend.n ? 'Apila o roba ' + S.pend.n : '¡Es tu turno!')) : 'Turno de ' + ((S.order.find(p => p.id === S.turnId) || {}).name || '…'));
-    const n = hand.length, hw = ($('hand').clientWidth || 800) - 24, cwpx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw')) || 84;
+    const vis = deal ? hand.slice(0, dealShown(ixMe, hand.length)) : hand;
+    $('stage').classList.toggle('dealing', !!deal);
+    const n = vis.length, hw = ($('hand').clientWidth || 800) - 24, cwpx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw')) || 84;
     const ml = n > 1 ? Math.min(6, Math.max(-cwpx * .72, (hw - cwpx) / (n - 1) - cwpx)) : 0;
     const ang = Math.min(4, 36 / Math.max(n, 1)), mid = (n - 1) / 2;
-    if (!seenHand.size) hand.forEach(c => seenHand.add(c.id));
-    pintarMano(n, ml, ang, mid);
+    if (!seenHand.size && !deal) hand.forEach(c => seenHand.add(c.id));
+    pintarMano(vis, n, ml, ang, mid);
     $('bPass').disabled = !(myTurn && (S.drewId || S.combo));
     $('bPass').textContent = S.combo ? 'Terminar' : 'Pasar';
     const unoOk = S.status === 'playing' && S.unoPend === myId;
